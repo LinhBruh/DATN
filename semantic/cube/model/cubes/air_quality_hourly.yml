@@ -1,0 +1,78 @@
+cubes:
+  - name: air_quality_hourly
+    sql_table: gold.fct_air_quality_hourly
+    description: Chất lượng không khí theo giờ (VN_AQI, NowCast cho PM)
+
+    joins:
+      - name: locations
+        sql: "{CUBE}.location_id = {locations}.location_id"
+        relationship: many_to_one
+
+    dimensions:
+      - name: pk
+        sql: "{CUBE}.location_id || '|' || {CUBE}.source || '|' || {CUBE}.obs_hour"
+        type: string
+        primary_key: true
+      - name: obs_hour
+        sql: obs_hour
+        type: time
+        description: Giờ quan trắc (giờ Việt Nam)
+      - name: source
+        sql: source
+        type: string
+        description: "Nguồn: open_meteo (mô hình CAMS), openaq (trạm đo), sim_sensor (giả lập)"
+      - name: aqi_category
+        sql: aqi_category
+        type: string
+        description: Tốt / Trung bình / Kém / Xấu / Rất xấu / Nguy hại
+      - name: dominant_pollutant
+        sql: dominant_pollutant
+        type: string
+
+    measures:
+      - name: count
+        type: count
+      - name: avg_vn_aqi
+        sql: vn_aqi
+        type: avg
+        description: VN_AQI trung bình
+      - name: max_vn_aqi
+        sql: vn_aqi
+        type: max
+      - name: avg_pm2_5
+        sql: pm2_5
+        type: avg
+        description: PM2.5 trung bình (µg/m³)
+      - name: max_pm2_5
+        sql: pm2_5
+        type: max
+      - name: avg_pm10
+        sql: pm10
+        type: avg
+      - name: unhealthy_hours
+        type: count
+        description: Số giờ VN_AQI > 150 (mức Xấu trở lên)
+        filters:
+          - sql: "{CUBE}.vn_aqi > 150"
+      - name: pct_unhealthy_hours
+        sql: "100.0 * {unhealthy_hours} / NULLIF({count}, 0)"
+        type: number
+        description: Tỷ lệ % số giờ ở mức Xấu trở lên
+      - name: avg_temperature
+        sql: temperature
+        type: avg
+      - name: avg_humidity
+        sql: humidity
+        type: avg
+      - name: avg_wind_speed
+        sql: wind_speed
+        type: avg
+
+    pre_aggregations:
+      - name: hourly_by_city
+        measures: [count, unhealthy_hours, avg_vn_aqi, avg_pm2_5]
+        dimensions: [locations.city, source]
+        time_dimension: obs_hour
+        granularity: hour
+        refresh_key:
+          every: 30 minute

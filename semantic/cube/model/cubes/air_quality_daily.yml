@@ -1,0 +1,63 @@
+cubes:
+  - name: air_quality_daily
+    sql_table: gold.fct_air_quality_daily
+    description: Tổng hợp theo ngày, cờ vượt ngưỡng QCVN 05:2023 và WHO 2021
+
+    joins:
+      - name: locations
+        sql: "{CUBE}.location_id = {locations}.location_id"
+        relationship: many_to_one
+
+    dimensions:
+      - name: pk
+        sql: "{CUBE}.location_id || '|' || {CUBE}.source || '|' || {CUBE}.obs_date"
+        type: string
+        primary_key: true
+      - name: obs_date
+        sql: obs_date
+        type: time
+      - name: source
+        sql: source
+        type: string
+
+    measures:
+      - name: days
+        type: count
+      - name: avg_pm2_5
+        sql: avg_pm2_5
+        type: avg
+        description: Trung bình PM2.5 24h (µg/m³)
+      - name: max_vn_aqi
+        sql: max_vn_aqi
+        type: max
+      - name: avg_vn_aqi
+        sql: avg_vn_aqi
+        type: avg
+      - name: days_exceed_qcvn
+        type: count
+        description: Số ngày PM2.5 trung bình 24h vượt QCVN 05:2023
+        filters:
+          - sql: "{CUBE}.pm2_5_exceed_qcvn"
+      - name: days_exceed_who
+        type: count
+        description: Số ngày vượt khuyến nghị WHO 2021
+        filters:
+          - sql: "{CUBE}.pm2_5_exceed_who"
+      - name: pct_days_exceed_qcvn
+        sql: "100.0 * {days_exceed_qcvn} / NULLIF({days}, 0)"
+        type: number
+      - name: unhealthy_hours
+        sql: hours_aqi_unhealthy
+        type: sum
+      - name: total_precipitation
+        sql: total_precipitation
+        type: sum
+
+    pre_aggregations:
+      - name: daily_by_city
+        measures: [days, days_exceed_qcvn, days_exceed_who, unhealthy_hours]
+        dimensions: [locations.city, source]
+        time_dimension: obs_date
+        granularity: day
+        refresh_key:
+          every: 1 hour

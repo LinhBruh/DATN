@@ -1,0 +1,13 @@
+location_id,name,district,city,region,lat,lon
+hn-hoankiem,Hoàn Kiếm,Hoàn Kiếm,Hà Nội,Bắc,21.0285,105.8542
+hn-caugiay,Cầu Giấy,Cầu Giấy,Hà Nội,Bắc,21.0362,105.7906
+hn-hadong,Hà Đông,Hà Đông,Hà Nội,Bắc,20.9714,105.7788
+hn-longbien,Long Biên,Long Biên,Hà Nội,Bắc,21.0475,105.8888
+hp-trungtam,Hải Phòng,Lê Chân,Hải Phòng,Bắc,20.8449,106.6881
+bn-trungtam,Bắc Ninh,TP Bắc Ninh,Bắc Ninh,Bắc,21.1861,106.0763
+hue-trungtam,Huế,Thuận Hóa,Huế,Trung,16.4637,107.5909
+dn-haichau,Hải Châu,Hải Châu,Đà Nẵng,Trung,16.0544,108.2022
+hcm-q1,Quận 1,Quận 1,TP.HCM,Nam,10.7769,106.7009
+hcm-binhthanh,Bình Thạnh,Bình Thạnh,TP.HCM,Nam,10.8106,106.7091
+hcm-thuduc,Thủ Đức,Thủ Đức,TP.HCM,Nam,10.8494,106.7537
+ct-ninhkieu,Ninh Kiều,Ninh Kiều,Cần Thơ,Nam,10.0452,105.7469

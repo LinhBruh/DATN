@@ -1,0 +1,10 @@
+aws_region          = "ap-southeast-1"
+alert_email         = "ban@example.com"
+budget_limit_usd    = 15
+kinesis_shard_count = 1
+enable_schedules    = true
+enable_iot          = true
+openaq_api_key      = ""
+firms_map_key       = ""
+telegram_bot_token  = ""
+telegram_chat_id    = ""

@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_observations
+    columns:
+      - name: event_id
+        tests: [not_null, unique]
+      - name: location_id
+        tests: [not_null]
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ['air_quality', 'sensor', 'weather']

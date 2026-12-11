@@ -1,0 +1,38 @@
+name: dbt_air
+version: "1.0.0"
+config-version: 2
+profile: dbt_air
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+vars:
+  tz: "Asia/Ho_Chi_Minh"
+  lookback_days: 3
+  # Ngưỡng PM2.5 trung bình 24h (µg/m³) – đối chiếu lại với văn bản gốc
+  qcvn_pm25_24h: 50   # QCVN 05:2023/BTNMT
+  who_pm25_24h: 15    # WHO AQG 2021
+  # Breakpoint VN_AQI (QĐ 1459/QĐ-TCMT), ứng với I = 0,50,100,150,200,300,400,500
+  vn_aqi_breakpoints:
+    pm2_5: [0, 25, 50, 80, 150, 250, 350, 500]
+    pm10:  [0, 50, 150, 250, 350, 420, 500, 600]
+    o3:    [0, 160, 200, 300, 400, 800, 1000, 1200]
+    no2:   [0, 100, 200, 700, 1200, 2350, 3100, 3850]
+    so2:   [0, 125, 350, 550, 800, 1600, 2100, 2630]
+    co:    [0, 10000, 30000, 45000, 60000, 90000, 120000, 150000]
+
+models:
+  dbt_air:
+    +table_type: iceberg
+    staging:
+      +schema: airq_silver
+    intermediate:
+      +schema: airq_silver
+    marts:
+      +schema: airq_gold
+
+seeds:
+  dbt_air:
+    +schema: airq_gold

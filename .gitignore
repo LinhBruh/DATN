@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Env & secrets
+.env
+secrets/*
+!secrets/.gitkeep
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+backend.hcl
+.terraform.lock.hcl
+infra/terraform/**/build/
+# dbt
+transform/dbt_air/target/
+transform/dbt_air/dbt_packages/
+transform/dbt_air/logs/
+transform/dbt_air/profiles.yml
+# RAG documents (tải về, không commit)
+rag/data/docs/*.pdf
+# Chainlit
+ui/.chainlit/
+ui/.files/
+# Claude Code – cấu hình riêng từng máy
+.claude/settings.local.json

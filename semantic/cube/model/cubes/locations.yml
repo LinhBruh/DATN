@@ -1,0 +1,26 @@
+cubes:
+  - name: locations
+    sql_table: gold.dim_location
+    description: Danh mục vị trí giám sát
+
+    dimensions:
+      - name: location_id
+        sql: location_id
+        type: string
+        primary_key: true
+        public: true
+      - name: name
+        sql: name
+        type: string
+        description: Tên điểm đo (quận/khu vực)
+      - name: district
+        sql: district
+        type: string
+      - name: city
+        sql: city
+        type: string
+        description: Tỉnh/thành phố
+      - name: region
+        sql: region
+        type: string
+        description: Miền (Bắc/Trung/Nam)

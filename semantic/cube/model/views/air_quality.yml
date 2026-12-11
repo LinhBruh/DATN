@@ -1,0 +1,42 @@
+# View gọn cho AI agent: chỉ lộ ra các metric/dimension có mô tả rõ
+views:
+  - name: air_quality
+    description: Metric chất lượng không khí theo giờ, dùng cho chatbot
+    cubes:
+      - join_path: air_quality_hourly
+        includes:
+          - obs_hour
+          - source
+          - aqi_category
+          - dominant_pollutant
+          - avg_vn_aqi
+          - max_vn_aqi
+          - avg_pm2_5
+          - max_pm2_5
+          - avg_pm10
+          - unhealthy_hours
+          - pct_unhealthy_hours
+          - avg_temperature
+          - avg_humidity
+          - avg_wind_speed
+      - join_path: air_quality_hourly.locations
+        includes: [name, city, region]
+
+  - name: air_quality_days
+    description: Metric theo ngày, so sánh với ngưỡng QCVN/WHO
+    cubes:
+      - join_path: air_quality_daily
+        includes:
+          - obs_date
+          - source
+          - days
+          - avg_pm2_5
+          - max_vn_aqi
+          - avg_vn_aqi
+          - days_exceed_qcvn
+          - days_exceed_who
+          - pct_days_exceed_qcvn
+          - unhealthy_hours
+          - total_precipitation
+      - join_path: air_quality_daily.locations
+        includes: [name, city, region]

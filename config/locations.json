@@ -1,0 +1,16 @@
+{
+  "locations": [
+    {"location_id": "hn-hoankiem",  "name": "Hoàn Kiếm",   "district": "Hoàn Kiếm",  "city": "Hà Nội",     "region": "Bắc",   "lat": 21.0285, "lon": 105.8542},
+    {"location_id": "hn-caugiay",   "name": "Cầu Giấy",    "district": "Cầu Giấy",   "city": "Hà Nội",     "region": "Bắc",   "lat": 21.0362, "lon": 105.7906},
+    {"location_id": "hn-hadong",    "name": "Hà Đông",     "district": "Hà Đông",    "city": "Hà Nội",     "region": "Bắc",   "lat": 20.9714, "lon": 105.7788},
+    {"location_id": "hn-longbien",  "name": "Long Biên",   "district": "Long Biên",  "city": "Hà Nội",     "region": "Bắc",   "lat": 21.0475, "lon": 105.8888},
+    {"location_id": "hp-trungtam",  "name": "Hải Phòng",   "district": "Lê Chân",    "city": "Hải Phòng",  "region": "Bắc",   "lat": 20.8449, "lon": 106.6881},
+    {"location_id": "bn-trungtam",  "name": "Bắc Ninh",    "district": "TP Bắc Ninh","city": "Bắc Ninh",   "region": "Bắc",   "lat": 21.1861, "lon": 106.0763},
+    {"location_id": "hue-trungtam", "name": "Huế",         "district": "Thuận Hóa",  "city": "Huế",        "region": "Trung", "lat": 16.4637, "lon": 107.5909},
+    {"location_id": "dn-haichau",   "name": "Hải Châu",    "district": "Hải Châu",   "city": "Đà Nẵng",    "region": "Trung", "lat": 16.0544, "lon": 108.2022},
+    {"location_id": "hcm-q1",       "name": "Quận 1",      "district": "Quận 1",     "city": "TP.HCM",     "region": "Nam",   "lat": 10.7769, "lon": 106.7009},
+    {"location_id": "hcm-binhthanh","name": "Bình Thạnh",  "district": "Bình Thạnh", "city": "TP.HCM",     "region": "Nam",   "lat": 10.8106, "lon": 106.7091},
+    {"location_id": "hcm-thuduc",   "name": "Thủ Đức",     "district": "Thủ Đức",    "city": "TP.HCM",     "region": "Nam",   "lat": 10.8494, "lon": 106.7537},
+    {"location_id": "ct-ninhkieu",  "name": "Ninh Kiều",   "district": "Ninh Kiều",  "city": "Cần Thơ",    "region": "Nam",   "lat": 10.0452, "lon": 105.7469}
+  ]
+}

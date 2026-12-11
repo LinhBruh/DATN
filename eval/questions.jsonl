@@ -1,0 +1,10 @@
+{"id": "q01", "type": "realtime", "question": "Bây giờ chất lượng không khí ở Cầu Giấy thế nào?", "expected_tools": ["get_current_air_quality"], "expect_keywords": ["AQI"]}
+{"id": "q02", "type": "realtime", "question": "Hiện tại TP.HCM có quận nào ô nhiễm không?", "expected_tools": ["get_current_air_quality"], "expect_keywords": ["AQI"]}
+{"id": "q03", "type": "metric", "question": "Tháng trước Hà Nội có bao nhiêu ngày PM2.5 vượt QCVN?", "expected_tools": ["query_air_metrics"], "expect_keywords": ["ngày"]}
+{"id": "q04", "type": "metric", "question": "Xếp hạng các thành phố theo PM2.5 trung bình 7 ngày qua", "expected_tools": ["query_air_metrics"], "expect_keywords": ["PM2.5"]}
+{"id": "q05", "type": "metric", "question": "Tỷ lệ giờ có AQI ở mức Xấu trở lên ở Hà Nội tuần này là bao nhiêu?", "expected_tools": ["query_air_metrics"], "expect_keywords": ["%"]}
+{"id": "q06", "type": "forecast", "question": "Ngày mai ở Hải Châu, Đà Nẵng lúc nào không khí tốt nhất để chạy bộ?", "expected_tools": ["get_air_forecast"], "expect_keywords": ["AQI"]}
+{"id": "q07", "type": "rag", "question": "Theo QCVN 05:2023, ngưỡng PM2.5 trung bình 24 giờ là bao nhiêu?", "expected_tools": ["search_guidelines"], "expect_keywords": ["µg/m³"]}
+{"id": "q08", "type": "rag", "question": "VN_AQI được tính như thế nào?", "expected_tools": ["search_guidelines"], "expect_keywords": ["NowCast"]}
+{"id": "q09", "type": "multi", "question": "Chiều nay ở Quận 1 có nên cho trẻ con ra ngoài chơi không?", "expected_tools": ["get_air_forecast", "search_guidelines"], "expect_keywords": ["trẻ"]}
+{"id": "q10", "type": "multi", "question": "Hà Nội hôm nay có vượt khuyến nghị của WHO không, và WHO khuyến nghị bao nhiêu?", "expected_tools": ["get_current_air_quality", "search_guidelines"], "expect_keywords": ["WHO"]}

@@ -1,0 +1,57 @@
+{
+  "uid": "airq-overview",
+  "title": "Chất lượng không khí – Tổng quan",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "time": { "from": "now-7d", "to": "now" },
+  "refresh": "5m",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "VN_AQI theo giờ (Open-Meteo)",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 10 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "airq-pg" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT h.obs_hour AS time, l.name AS metric, h.vn_aqi AS value FROM gold.fct_air_quality_hourly h JOIN gold.dim_location l USING (location_id) WHERE h.source = 'open_meteo' AND $__timeFilter(h.obs_hour) ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "#00e400", "value": null },
+              { "color": "#ffff00", "value": 51 },
+              { "color": "#ff7e00", "value": 101 },
+              { "color": "#ff0000", "value": 151 },
+              { "color": "#8f3f97", "value": 201 },
+              { "color": "#7e0023", "value": 301 }
+            ]
+          },
+          "custom": { "thresholdsStyle": { "mode": "line+area" } }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "bargauge",
+      "title": "Số ngày PM2.5 vượt QCVN (30 ngày)",
+      "gridPos": { "x": 0, "y": 10, "w": 12, "h": 9 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "airq-pg" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT l.city, count(*) FILTER (WHERE d.pm2_5_exceed_qcvn) AS days FROM gold.fct_air_quality_daily d JOIN gold.dim_location l USING (location_id) WHERE d.source = 'open_meteo' AND d.obs_date >= current_date - 30 GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ]
+    }
+  ]
+}

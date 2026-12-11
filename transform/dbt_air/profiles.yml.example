@@ -1,0 +1,14 @@
+# Copy thành profiles.yml (đã .gitignore) hoặc đặt ở ~/.dbt/profiles.yml
+dbt_air:
+  target: dev
+  outputs:
+    dev:
+      type: athena
+      region_name: ap-southeast-1
+      database: awsdatacatalog
+      schema: airq_silver
+      work_group: airq-dev
+      s3_staging_dir: "s3://{{ env_var('LAKE_BUCKET') }}/athena-results/dbt/"
+      s3_data_dir: "s3://{{ env_var('LAKE_BUCKET') }}/lake/"
+      s3_data_naming: schema_table
+      threads: 4

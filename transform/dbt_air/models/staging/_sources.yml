@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: awsdatacatalog
+    schema: airq_bronze
+    tables:
+      - name: observations
+        description: JSON gzip do Firehose ghi, phân vùng event_type/dt/hr (partition projection)

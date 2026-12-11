@@ -1,0 +1,100 @@
+# Phần chạy local (on-prem). Phần AWS dựng bằng Terraform trong infra/terraform.
+name: airq
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-airq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-airq_dev_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-airq}
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-airq}"]
+      interval: 5s
+      retries: 10
+
+  # LLM local. Cần nvidia-container-toolkit để dùng GPU trong Docker;
+  # nếu chưa có, cài Ollama trực tiếp trên máy và bỏ service này.
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m
+      OLLAMA_MAX_LOADED_MODELS: 2   # LLM 3B + bge-m3 vừa đủ 4GB VRAM
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  cube:
+    image: cubejs/cube:latest   # khi đã chạy ổn, ghim một phiên bản cụ thể
+    depends_on:
+      postgres: { condition: service_healthy }
+    ports:
+      - "4000:4000"     # REST API + Playground
+      - "15432:15432"   # SQL API (Postgres wire protocol)
+    environment:
+      CUBEJS_DB_TYPE: postgres
+      CUBEJS_DB_HOST: postgres
+      CUBEJS_DB_NAME: ${POSTGRES_DB:-airq}
+      CUBEJS_DB_USER: ${POSTGRES_USER:-airq}
+      CUBEJS_DB_PASS: ${POSTGRES_PASSWORD:-airq_dev_pw}
+      CUBEJS_API_SECRET: ${CUBEJS_API_SECRET:-change-me-dev-secret}
+      CUBEJS_DEV_MODE: "true"
+      CUBEJS_PG_SQL_PORT: "15432"
+      CUBEJS_SQL_USER: cube
+      CUBEJS_SQL_PASSWORD: cube
+    volumes:
+      - ./semantic/cube:/cube/conf
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    depends_on: [postgres]
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:-admin}
+      POSTGRES_USER: ${POSTGRES_USER:-airq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-airq_dev_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-airq}
+    volumes:
+      - ./dashboards/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana:/var/lib/grafana
+
+  agent-api:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    depends_on: [postgres, cube]
+    ports: ["8000:8000"]
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_IN_DOCKER:-http://ollama:11434}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b}
+      EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
+      PG_DSN: postgresql://${POSTGRES_USER:-airq}:${POSTGRES_PASSWORD:-airq_dev_pw}@postgres:5432/${POSTGRES_DB:-airq}
+      CUBE_API_URL: http://cube:4000/cubejs-api/v1
+      CUBEJS_API_SECRET: ${CUBEJS_API_SECRET:-change-me-dev-secret}
+      AWS_REGION: ${AWS_REGION:-ap-southeast-1}
+      AWS_PROFILE: ${AWS_PROFILE:-default}
+      DDB_LATEST_TABLE: ${DDB_LATEST_TABLE:-airq-dev-aq-latest}
+    volumes:
+      - ~/.aws:/root/.aws:ro   # credential để đọc DynamoDB
+
+  ui:
+    build: ./ui
+    depends_on: [agent-api]
+    ports: ["8080:8080"]
+    environment:
+      AGENT_URL: http://agent-api:8000
+
+volumes:
+  pgdata:
+  ollama:
+  grafana:
