@@ -70,36 +70,17 @@ def _open_meteo(base: str, current: str) -> list[dict]:
 
 
 def fetch_open_meteo_air() -> list[dict]:
-    rows = _open_meteo(
-        "https://air-quality-api.open-meteo.com/v1/air-quality",
-        "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone",
-    )
-    events = []
-    for loc, row in zip(LOCATIONS, rows):
-        c = row["current"]
-        events.append(make_event(
-            "open_meteo", "air_quality", loc, c["time"] + ":00Z",
-            pm2_5=c.get("pm2_5"), pm10=c.get("pm10"), no2=c.get("nitrogen_dioxide"),
-            so2=c.get("sulphur_dioxide"), o3=c.get("ozone"), co=c.get("carbon_monoxide"),
-        ))
-    return events
+    # TODO (Lab 3)
+    # Gọi _open_meteo() với base https://air-quality-api.open-meteo.com/v1/air-quality
+    # rồi đổi tên trường (nitrogen_dioxide -> no2, ...) và tạo event bằng make_event().
+    # Xem fetch_firms() làm mẫu.
+    raise NotImplementedError("Lab 3: fetch_open_meteo_air")
 
 
 def fetch_open_meteo_weather() -> list[dict]:
-    rows = _open_meteo(
-        "https://api.open-meteo.com/v1/forecast",
-        "temperature_2m,relative_humidity_2m,precipitation,surface_pressure,wind_speed_10m,wind_direction_10m",
-    )
-    events = []
-    for loc, row in zip(LOCATIONS, rows):
-        c = row["current"]
-        events.append(make_event(
-            "open_meteo_weather", "weather", loc, c["time"] + ":00Z",
-            temperature=c.get("temperature_2m"), humidity=c.get("relative_humidity_2m"),
-            precipitation=c.get("precipitation"), pressure=c.get("surface_pressure"),
-            wind_speed=c.get("wind_speed_10m"), wind_direction=c.get("wind_direction_10m"),
-        ))
-    return events
+    # TODO (Lab 3)
+    # Tương tự, base https://api.open-meteo.com/v1/forecast, event_type='weather'
+    raise NotImplementedError("Lab 3: fetch_open_meteo_weather")
 
 
 # ---------------------------------------------------------------- OpenAQ v3
@@ -171,29 +152,17 @@ FETCHERS = {
 
 
 def put_events(events: list[dict]) -> int:
-    failed = 0
-    for i in range(0, len(events), 500):
-        batch = [
-            {"Data": json.dumps(e, ensure_ascii=False).encode(), "PartitionKey": e["location_id"]}
-            for e in events[i:i + 500]
-        ]
-        resp = kinesis.put_records(StreamName=STREAM_NAME, Records=batch)
-        if resp["FailedRecordCount"]:
-            retry = [r for r, res in zip(batch, resp["Records"]) if "ErrorCode" in res]
-            failed += kinesis.put_records(StreamName=STREAM_NAME, Records=retry)["FailedRecordCount"]
-    return failed
+    # TODO (Lab 3)
+    # 1. put_records nhận tối đa 500 record mỗi lần -> chia lô
+    # 2. PartitionKey = location_id (vì sao?)
+    # 3. put_records KHÔNG ném lỗi khi vài record hỏng: kiểm tra FailedRecordCount và gửi lại
+    # 4. Trả về số record vẫn lỗi
+    raise NotImplementedError("Lab 3: put_events")
 
 
 def lambda_handler(event, context):
-    sources = event.get("sources") or list(FETCHERS)
-    summary = {}
-    for name in sources:
-        try:
-            events = FETCHERS[name]()
-            failed = put_events(events) if events else 0
-            summary[name] = {"sent": len(events) - failed, "failed": failed}
-        except Exception as exc:  # một nguồn lỗi không làm hỏng các nguồn khác
-            print(f"[{name}] lỗi: {exc!r}")
-            summary[name] = {"error": str(exc)}
-    print(json.dumps(summary))
-    return summary
+    # TODO (Lab 3)
+    # 1. Đọc event['sources'] (mặc định: tất cả FETCHERS)
+    # 2. Một nguồn lỗi không được làm hỏng nguồn khác
+    # 3. Trả về tóm tắt theo từng nguồn
+    raise NotImplementedError("Lab 3: lambda_handler")

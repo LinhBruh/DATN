@@ -5,6 +5,9 @@
 trong **semantic layer (Cube)**, và một **AI agent chạy LLM local** (Ollama + Qwen 3–4B trên GTX 1650 4GB)
 trả lời câu hỏi tiếng Việt, kết hợp số liệu realtime, lịch sử, dự báo và RAG trên quy chuẩn QCVN/WHO.
 
+> **Đang ở chế độ học**: phần lõi trên `main` là bài tập, làm theo [docs/learning](docs/learning/README.md).
+> Sơ đồ và hướng dẫn chạy bên dưới mô tả hệ thống khi hoàn thành. Bản tham khảo: nhánh `solution`.
+
 ![Kiến trúc](docs/images/architecture.png)
 
 ## Ba luồng xử lý

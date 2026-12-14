@@ -6,33 +6,13 @@ from langgraph.checkpoint.memory import InMemorySaver
 from . import config
 from .tools import TOOLS, today_context
 
-SYSTEM_PROMPT = """Bạn là trợ lý giám sát chất lượng không khí tại Việt Nam. Trả lời bằng tiếng Việt, ngắn gọn.
-
-Quy tắc chọn công cụ:
-- Hỏi về tình trạng hiện tại -> get_current_air_quality
-- Hỏi số liệu quá khứ, thống kê, so sánh, xếp hạng -> query_air_metrics
-- Hỏi về vài giờ/ngày tới, nên ra ngoài lúc nào -> get_air_forecast
-- Hỏi về quy chuẩn, ngưỡng, ảnh hưởng sức khỏe, cách phòng tránh -> search_guidelines
-- Câu hỏi phức tạp có thể gọi nhiều công cụ.
-
-Quy tắc trả lời:
-- CHỈ dùng số liệu do công cụ trả về, không tự bịa số.
-- Luôn nêu nguồn dữ liệu (trạm đo thực tế hay mô hình) và thời điểm.
-- Khi trích tài liệu, ghi tên tài liệu và trang.
-- Nếu không có dữ liệu, nói rõ là không có.
-"""
+# TODO (Lab 9): viết system prompt. Gợi ý cần có: khi nào dùng tool nào, cấm bịa số,
+# luôn nêu nguồn + thời điểm, trả lời bằng tiếng Việt.
+SYSTEM_PROMPT = ""
 
 
 def build_agent():
-    llm = ChatOllama(
-        model=config.LLM_MODEL,
-        base_url=config.OLLAMA_BASE_URL,
-        temperature=0,
-        num_ctx=8192,
-    )
-    return create_agent(
-        model=llm,
-        tools=TOOLS,
-        system_prompt=SYSTEM_PROMPT + "\n" + today_context(),
-        checkpointer=InMemorySaver(),
-    )
+    # TODO (Lab 9)
+    # 1. ChatOllama(model, base_url, temperature=0, num_ctx=...)
+    # 2. create_agent(model, tools, system_prompt, checkpointer)
+    raise NotImplementedError("Lab 9: build_agent")

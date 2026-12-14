@@ -1,16 +1,8 @@
 {# AQI thành phần: nội suy tuyến tính giữa 2 breakpoint (QĐ 1459/QĐ-TCMT) #}
 {% macro vn_aqi_sub_index(conc, pollutant) -%}
-{%- set bp = var('vn_aqi_breakpoints')[pollutant] -%}
-{%- set I = [0, 50, 100, 150, 200, 300, 400, 500] -%}
-case
-    when {{ conc }} is null or {{ conc }} < 0 then null
-    {%- for k in range(bp | length - 1) %}
-    when {{ conc }} < {{ bp[k + 1] }} then cast(round(
-        ({{ I[k + 1] }} - {{ I[k] }}) * 1.0 / ({{ bp[k + 1] }} - {{ bp[k] }}) * ({{ conc }} - {{ bp[k] }}) + {{ I[k] }}
-    ) as integer)
-    {%- endfor %}
-    else 500
-end
+{# TODO (Lab 6): sinh CASE WHEN bằng vòng lặp Jinja từ var('vn_aqi_breakpoints')[pollutant].
+   Cùng công thức với sub_index() trong ingestion/common/aqi.py #}
+{{ exceptions.raise_compiler_error("Lab 6: chưa viết macro vn_aqi_sub_index") }}
 {%- endmacro %}
 
 {# Mức 1..6 từ giá trị VN_AQI #}

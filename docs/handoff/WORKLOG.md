@@ -12,3 +12,9 @@
   vẽ 4 sơ đồ, tạo cơ chế handoff giữa các máy.
 - Kết quả kiểm tra: terraform validate OK, unit test VN_AQI pass, docker compose config OK.
 - Để lại cho phiên sau: xem "Việc tiếp theo" trong HANDOFF.md.
+
+## 2026-12-14 · máy: remote · Chuyển sang chế độ học
+- Đã làm: lưu bản đầy đủ vào nhánh `solution`; thay phần lõi trên `main` bằng khung TODO; viết 9 lab trong `docs/learning/`;
+  thêm 3 test cho aqi; thêm `make up-core`; ghi chế độ gia sư vào CLAUDE.md.
+- Kết quả kiểm tra: lời giải aqi qua 8/8 test, bản bài tập đỏ 8/8 (đúng ý đồ); terraform fmt + validate OK.
+- Để lại cho phiên sau: người dùng bắt đầu Lab 1.

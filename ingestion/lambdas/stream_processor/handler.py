@@ -48,39 +48,16 @@ def _notify(evt: dict, result: dict) -> None:
 
 
 def _handle(evt: dict) -> None:
-    etype = evt.get("event_type")
-    if etype not in ("air_quality", "sensor", "weather"):
-        return
-    item = {
-        "location_id": evt["location_id"],
-        "source": evt["source"],
-        "observed_at": evt["observed_at"],
-        "updated_at": int(time.time()),
-        "expires_at": int(time.time()) + TTL_SECONDS,
-    }
-    keys = WEATHER_KEYS if etype == "weather" else AIR_KEYS
-    item.update({k: _dec(evt.get(k)) for k in keys if evt.get(k) is not None})
-
-    result = None
-    if etype != "weather":
-        result = compute_aqi({k: evt.get(k) for k in AIR_KEYS})
-        if result["vn_aqi"] is not None:
-            item.update({
-                "vn_aqi": result["vn_aqi"], "level": result["level"], "category": result["category"],
-                "dominant_pollutant": result["dominant_pollutant"],
-            })
-
-    old = TABLE.put_item(Item=item, ReturnValues="ALL_OLD").get("Attributes", {})
-    if result and result.get("level", 0) >= ALERT_LEVEL and int(old.get("level", 0)) < result["level"]:
-        _notify(evt, result)
+    # TODO (Lab 4)
+    # 1. Chỉ xử lý air_quality / sensor / weather
+    # 2. Tính AQI bằng compute_aqi (không áp dụng cho weather)
+    # 3. put_item vào TABLE (dùng _dec cho số), lấy lại item cũ
+    # 4. Gọi _notify CHỈ khi mức tăng lên và >= ALERT_LEVEL (tránh spam)
+    raise NotImplementedError("Lab 4: _handle")
 
 
 def lambda_handler(event, context):
-    failures = []
-    for rec in event["Records"]:
-        try:
-            _handle(json.loads(base64.b64decode(rec["kinesis"]["data"])))
-        except Exception as exc:
-            print(f"Lỗi record {rec['kinesis']['sequenceNumber']}: {exc!r}")
-            failures.append({"itemIdentifier": rec["kinesis"]["sequenceNumber"]})
-    return {"batchItemFailures": failures}
+    # TODO (Lab 4)
+    # 1. Giải mã base64 + JSON từng record
+    # 2. Trả về batchItemFailures để chỉ thử lại phần lỗi
+    raise NotImplementedError("Lab 4: lambda_handler")

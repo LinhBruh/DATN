@@ -49,15 +49,12 @@ CATEGORIES = [
 
 def sub_index(pollutant: str, conc: Optional[float]) -> Optional[int]:
     """AQI thành phần theo nội suy tuyến tính giữa hai breakpoint."""
-    if conc is None or conc < 0:
-        return None
-    bps = BP[pollutant]
-    for k in range(len(bps) - 1):
-        if conc < bps[k + 1]:
-            lo, hi = bps[k], bps[k + 1]
-            i_lo, i_hi = I_BREAKPOINTS[k], I_BREAKPOINTS[k + 1]
-            return round((i_hi - i_lo) / (hi - lo) * (conc - lo) + i_lo)
-    return 500
+    # TODO (Lab 1)
+    # 1. None hoặc số âm -> None
+    # 2. Tìm đoạn [BP_i, BP_i+1) chứa conc
+    # 3. Nội suy tuyến tính giữa I_i và I_i+1, làm tròn
+    # 4. Vượt bảng -> 500
+    raise NotImplementedError("Lab 1: sub_index")
 
 
 def nowcast(values_newest_first: Iterable[Optional[float]]) -> Optional[float]:
@@ -65,27 +62,19 @@ def nowcast(values_newest_first: Iterable[Optional[float]]) -> Optional[float]:
 
     Yêu cầu ít nhất 2 trong 3 giờ gần nhất có dữ liệu.
     """
-    vals = list(values_newest_first)[:12]
-    if sum(v is not None for v in vals[:3]) < 2:
-        return None
-    present = [v for v in vals if v is not None]
-    c_max, c_min = max(present), min(present)
-    w_star = c_min / c_max if c_max > 0 else 1.0
-    if w_star > 0.5:
-        num = sum(w_star ** i * v for i, v in enumerate(vals) if v is not None)
-        den = sum(w_star ** i for i, v in enumerate(vals) if v is not None)
-        return num / den
-    # w* <= 1/2  ->  NowCast = Σ (1/2)^i * c_i  (i bắt đầu từ 1)
-    return sum(0.5 ** (i + 1) * v for i, v in enumerate(vals) if v is not None)
+    # TODO (Lab 1)
+    # 1. Lấy tối đa 12 giá trị; kiểm tra điều kiện 2/3 giờ gần nhất
+    # 2. w* = Cmin / Cmax (cẩn thận chia cho 0)
+    # 3. w* > 0.5: trung bình có trọng số w*^(i-1)
+    # 4. w* <= 0.5: tổng (1/2)^i * C_i, i bắt đầu từ 1
+    # Bẫy: giờ thiếu dữ liệu (None) vẫn chiếm một vị trí i
+    raise NotImplementedError("Lab 1: nowcast")
 
 
 def category(aqi: Optional[int]) -> Optional[Category]:
-    if aqi is None:
-        return None
-    for limit, cat in zip([50, 100, 150, 200, 300], CATEGORIES):
-        if aqi <= limit:
-            return cat
-    return CATEGORIES[-1]
+    # TODO (Lab 1)
+    # Ngưỡng trên của 5 mức đầu: 50, 100, 150, 200, 300
+    raise NotImplementedError("Lab 1: category")
 
 
 def compute_aqi(conc: dict) -> dict:
@@ -94,19 +83,10 @@ def compute_aqi(conc: dict) -> dict:
     Với PM, nếu không có lịch sử 12h thì dùng nồng độ hiện tại (xấp xỉ).
     Giá trị chính xác theo NowCast được tính lại ở tầng dbt.
     """
-    subs = {p: sub_index(p, conc.get(p)) for p in BP}
-    valid = {p: v for p, v in subs.items() if v is not None}
-    if not valid:
-        return {"vn_aqi": None, "sub_indices": subs}
-    dominant = max(valid, key=valid.get)
-    aqi = valid[dominant]
-    cat = category(aqi)
-    return {
-        "vn_aqi": aqi,
-        "level": cat.level,
-        "category": cat.name,
-        "color": cat.color,
-        "advice": cat.advice,
-        "dominant_pollutant": POLLUTANT_LABEL[dominant],
-        "sub_indices": subs,
-    }
+    # TODO (Lab 1)
+    # 1. Tính sub_index cho từng chất trong BP
+    # 2. VN_AQI = giá trị lớn nhất (bỏ qua None)
+    # 3. Trả về dict có các khoá: vn_aqi, level, category, color, advice,
+    #    dominant_pollutant (dùng POLLUTANT_LABEL), sub_indices
+    # 4. Không có chất nào hợp lệ -> {'vn_aqi': None, 'sub_indices': ...}
+    raise NotImplementedError("Lab 1: compute_aqi")

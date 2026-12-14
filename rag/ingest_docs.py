@@ -32,24 +32,17 @@ def read_pages(path: Path) -> list[tuple[int, str]]:
 
 def chunk(pages: list[tuple[int, str]]) -> list[tuple[int, str]]:
     """Gộp đoạn văn tới ~CHUNK_CHARS ký tự, có chồng lấn để không mất ngữ cảnh."""
-    out: list[tuple[int, str]] = []
-    for page_no, text in pages:
-        paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", text)]
-        buf = ""
-        for p in filter(None, paras):
-            if len(buf) + len(p) > CHUNK_CHARS and buf:
-                out.append((page_no, buf))
-                buf = buf[-OVERLAP:]
-            buf = f"{buf} {p}".strip()
-        if len(buf) > 50:
-            out.append((page_no, buf))
-    return out
+    # TODO (Lab 8)
+    # Chia từng trang thành đoạn, gộp tới ~CHUNK_CHARS, chồng lấn OVERLAP ký tự.
+    # Trả về list[(số trang, nội dung)]
+    raise NotImplementedError("Lab 8: chunk")
 
 
 def embed(texts: list[str]) -> list[list[float]]:
-    r = httpx.post(f"{OLLAMA}/api/embed", json={"model": EMBED_MODEL, "input": texts}, timeout=300)
-    r.raise_for_status()
-    return r.json()["embeddings"]
+    # TODO (Lab 8)
+    # POST {OLLAMA}/api/embed với {'model': ..., 'input': [...]}
+    # Kết quả nằm ở khoá 'embeddings' (mỗi vector 1024 chiều với bge-m3)
+    raise NotImplementedError("Lab 8: embed")
 
 
 def main() -> None:

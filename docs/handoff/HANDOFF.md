@@ -2,30 +2,29 @@
 
 > Cập nhật cuối mỗi phiên bằng `/handoff`. Phiên mới đọc file này đầu tiên.
 
-- **Cập nhật lần cuối**: 2026-12-11 · máy: remote (linhbodoi-Aspire-A715-42G)
-- **Trạng thái**: SẴN SÀNG (không có việc làm dở)
+- **Cập nhật lần cuối**: 2026-12-14 · máy: remote (linhbodoi-Aspire-A715-42G)
+- **Trạng thái**: SẴN SÀNG · **chế độ gia sư** (xem CLAUDE.md): người dùng tự viết code, Claude hướng dẫn
 
-## Đã xong
-- Chốt đề tài: giám sát chất lượng không khí + semantic layer + RAG + AI agent LLM local.
-- Dựng khung dự án đầy đủ (Terraform, ingestion, dbt, Cube, RAG, agent, UI, eval, Grafana, CI).
-- Sơ đồ: `docs/images/*.svg|png`, trang tổng quan `docs/index.html`.
-- Cơ chế làm việc nhiều máy: CLAUDE.md, thư mục `docs/handoff/`, hook SessionStart, lệnh `/sync-start`, `/handoff`.
+## Tiến độ lab (docs/learning/)
+- [ ] Lab 1 VN_AQI  ← đang ở đây
+- [ ] Lab 2 Terraform cơ bản
+- [ ] Lab 3 Ingestion
+- [ ] Lab 4 Realtime + cảnh báo
+- [ ] Lab 5 Data lake
+- [ ] Lab 6 dbt
+- [ ] Lab 7 Semantic layer
+- [ ] Lab 8 RAG
+- [ ] Lab 9 Agent + đánh giá
 
 ## Đã kiểm chứng
-- `terraform validate` OK (bootstrap + envs/dev) – chạy qua Docker image hashicorp/terraform:1.10.
-- 5 unit test VN_AQI pass (`tests/test_aqi.py`).
-- Simulator chạy `--mode stdout` OK; `docker compose config` OK.
+- Nhánh `solution`: `aqi.py` qua 8 test, `terraform validate` OK. Các phần khác CHƯA chạy thật.
+- Nhánh `main`: 8 test đỏ (đúng ý đồ, chờ Lab 1), `terraform validate` OK với envs/dev rỗng.
 
-## Chưa kiểm chứng (mới viết code)
-- `terraform apply` thật trên AWS.
-- dbt trên Athena, sync, Cube model, agent LangGraph (API `langchain.agents.create_agent`), RAG ingest, Chainlit UI.
-
-## Việc tiếp theo (ưu tiên từ trên xuống)
-1. Đẩy repo lên GitHub (private) để máy ở nhà clone về.
-2. Trên máy có GPU: `cp .env.example .env`, `make up`, `make models`, thử chatbot (tool hiện tại/dự báo chạy không cần AWS).
-3. Tải tài liệu QCVN 05:2023, QĐ 1459, WHO 2021 vào `rag/data/docs/`, chạy `make ingest-docs`.
-4. Đối chiếu breakpoint VN_AQI với văn bản gốc.
-5. Tạo tài khoản/cấu hình AWS, `make tf-bootstrap`, `make tf-apply`, kiểm tra dữ liệu vào S3/DynamoDB.
+## Việc tiếp theo
+1. Cài `make`, `uv`, tạo `.venv` Python 3.12, chạy `make test` (xem lab-01).
+2. Viết `category()` → `sub_index()` → `nowcast()` → `compute_aqi()`.
+3. Đối chiếu breakpoint với QĐ 1459 và giới hạn PM2.5 24h trong QCVN 05:2023 (để ý mốc áp dụng từ 2026).
 
 ## Vướng mắc / câu hỏi mở
-- Máy remote chưa có pip/Terraform cài sẵn (đang dùng Docker để chạy Terraform).
+- Chưa tra được QCVN 05:2023 tự động (trang luật chặn), cần tải bản gốc.
+- Máy remote chưa có make, pip, Terraform, AWS CLI.

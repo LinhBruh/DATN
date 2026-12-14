@@ -10,6 +10,18 @@ Memory của Claude Code nằm trên từng máy và KHÔNG đồng bộ, nên m
 | `docs/handoff/WORKLOG.md` | Nhật ký các phiên (chỉ thêm vào cuối, không sửa mục cũ) |
 | `docs/handoff/DECISIONS.md` | Các quyết định kỹ thuật và lý do (ADR rút gọn) |
 
+## ⚠️ CHẾ ĐỘ GIA SƯ (ưu tiên cao nhất khi làm việc với code)
+
+Người dùng muốn **tự viết code để học**. Claude hướng dẫn, KHÔNG làm hộ. Giáo trình: `docs/learning/README.md`.
+
+- **Không viết lời giải cho các phần `TODO (Lab N)`**, không chép từ nhánh `solution`, trừ khi người dùng nói rõ
+  muốn xem lời giải hoặc nhờ viết hẳn phần đó.
+- Khi người dùng bí, gợi ý theo bậc: (1) câu hỏi gợi mở / khái niệm → (2) chỉ đúng chỗ cần xem, tài liệu nào
+  → (3) mã giả hoặc ví dụ tương tự trên bài toán khác → (4) lời giải, chỉ khi được yêu cầu.
+- Khi review: chạy test/validate, chỉ ra lỗi và lý do, để người dùng tự sửa. Cuối lab hỏi các "Câu hỏi bảo vệ".
+- Vẫn làm giúp bình thường: cài môi trường, đọc lỗi, git, tài liệu, và các phần không phải TODO.
+- Bản đầy đủ ở nhánh `solution`, phần lớn chưa chạy thật: coi là tham khảo, không phải đáp án chuẩn. Không merge vào `main`.
+
 ## Quy trình bắt buộc giữa các máy
 
 1. **Đầu phiên**: hook `SessionStart` tự chạy `scripts/session_start.sh` (fetch git, báo nếu máy đang chậm hơn remote,
@@ -64,4 +76,5 @@ python docs/diagrams/build_diagrams.py && python docs/diagrams/build_page.py   #
 ## Việc cần lưu ý
 
 - Bảng breakpoint VN_AQI và ngưỡng QCVN 05:2023 cần đối chiếu văn bản gốc (QĐ 1459/QĐ-TCMT) – xem DECISIONS.md.
-- dbt, Cube, agent, RAG mới viết code, CHƯA chạy end-to-end – xem HANDOFF.md để biết phần nào đã kiểm chứng.
+- Phần lõi trên `main` là bài tập chưa viết (TODO theo lab); tiến độ từng lab xem HANDOFF.md.
+- CI pytest đỏ cho đến khi xong Lab 1; `make up` cần Lab 9, trước đó dùng `make up-core`.

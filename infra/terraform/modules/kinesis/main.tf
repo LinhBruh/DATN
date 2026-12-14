@@ -1,9 +1,5 @@
-resource "aws_kinesis_stream" "this" {
-  name             = "${var.name_prefix}-events"
-  shard_count      = var.shard_count
-  retention_period = 24
-
-  stream_mode_details {
-    stream_mode = "PROVISIONED" # rẻ hơn ON_DEMAND với lưu lượng nhỏ
-  }
-}
+# TODO (Lab 3): tự viết module này. Đầu vào: variables.tf, đầu ra cần có: outputs.tf.
+# Tên resource phải khớp với outputs.tf.
+#
+# - Stream <name_prefix>-events, PROVISIONED, giữ 24h
+# - Tính tiền theo giờ ngay khi tạo: nhớ destroy

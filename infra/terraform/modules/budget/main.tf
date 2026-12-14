@@ -1,18 +1,5 @@
-resource "aws_budgets_budget" "monthly" {
-  name         = "${var.name_prefix}-monthly"
-  budget_type  = "COST"
-  limit_amount = tostring(var.limit_usd)
-  limit_unit   = "USD"
-  time_unit    = "MONTHLY"
-
-  dynamic "notification" {
-    for_each = var.email == "" ? [] : [50, 80, 100]
-    content {
-      comparison_operator        = "GREATER_THAN"
-      threshold                  = notification.value
-      threshold_type             = "PERCENTAGE"
-      notification_type          = notification.value == 100 ? "FORECASTED" : "ACTUAL"
-      subscriber_email_addresses = [var.email]
-    }
-  }
-}
+# TODO (Lab 2): tự viết module này. Đầu vào: variables.tf, đầu ra cần có: outputs.tf.
+# Tên resource phải khớp với outputs.tf.
+#
+# - Budget COST theo tháng, giới hạn limit_usd
+# - Thông báo ở 50%, 80% (ACTUAL) và 100% (FORECASTED): dùng dynamic block

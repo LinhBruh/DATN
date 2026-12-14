@@ -112,31 +112,11 @@ def query_air_metrics(
     """Truy vấn số liệu LỊCH SỬ qua semantic layer (Cube). date_from/date_to dạng YYYY-MM-DD.
     Ví dụ: số ngày vượt QCVN của Hà Nội tháng 11 -> metric=days_exceed_qcvn, city=Hà Nội.
     days_exceed_* chỉ có ở mức ngày; các metric khác tính theo giờ."""
-    view, time_dim = ("air_quality_days", "obs_date") if metric in DAILY_ONLY else ("air_quality", "obs_hour")
-    td = {"dimension": f"{view}.{time_dim}", "dateRange": [date_from, date_to]}
-    if granularity != "none":
-        td["granularity"] = granularity
-    filters = [{"member": f"{view}.source", "operator": "equals", "values": [source]}]
-    if city:
-        locs = resolve(city)
-        if locs:
-            filters.append({"member": f"{view}.city", "operator": "equals", "values": [locs[0]["city"]]})
-    query = {
-        "measures": [f"{view}.{metric}"],
-        "dimensions": [] if group_by == "none" else [f"{view}.{group_by}"],
-        "timeDimensions": [td],
-        "filters": filters,
-        "order": {f"{view}.{metric}": "desc"},
-        "limit": 50,
-    }
-    rows = _cube_load(query)
-    if not rows:
-        return "Không có dữ liệu cho truy vấn này."
-    simplify = lambda k: k.split(".")[-1]  # noqa: E731
-    return "\n".join(
-        ", ".join(f"{simplify(k)}={round(v, 1) if isinstance(v, float) else v}" for k, v in row.items())
-        for row in rows[:30]
-    )
+    # TODO (Lab 9)
+    # 1. Metric trong DAILY_ONLY dùng view air_quality_days/obs_date, còn lại air_quality/obs_hour
+    # 2. Ghép query Cube: measures, dimensions, timeDimensions, filters
+    # 3. Gọi _cube_load() và trả về văn bản gọn cho LLM đọc
+    raise NotImplementedError("Lab 9: query_air_metrics")
 
 
 # ------------------------------------------------------------------ 3. Dự báo
@@ -144,26 +124,10 @@ def query_air_metrics(
 def get_air_forecast(location: str, hours: int = 24) -> str:
     """Dự báo PM2.5 / VN_AQI ước tính trong vài giờ tới (tối đa 72h) tại một địa điểm.
     Dùng cho câu hỏi "chiều nay", "ngày mai", "nên ra ngoài lúc nào"."""
-    locs = resolve(location)
-    if not locs:
-        return f"Không nhận ra địa điểm '{location}'."
-    loc = locs[0]
-    data = httpx.get(
-        "https://air-quality-api.open-meteo.com/v1/air-quality",
-        params={"latitude": loc["lat"], "longitude": loc["lon"], "hourly": "pm2_5,pm10",
-                "forecast_hours": min(hours, 72), "timezone": "Asia/Ho_Chi_Minh"},
-        timeout=15,
-    ).json()["hourly"]
-    rows = []
-    for t, p25, p10 in zip(data["time"], data["pm2_5"], data["pm10"]):
-        aqi = compute_aqi({"pm2_5": p25, "pm10": p10})["vn_aqi"]
-        rows.append((t, aqi, p25))
-    rows = [r for r in rows if r[1] is not None]
-    worst, best = max(rows, key=lambda r: r[1]), min(rows, key=lambda r: r[1])
-    timeline = "; ".join(f"{t[11:16]} AQI {a}" for t, a, _ in rows[::3])
-    return (f"Dự báo {loc['name']} ({loc['city']}), nguồn mô hình CAMS, AQI ước tính từ nồng độ giờ:\n"
-            f"- Cao nhất: {worst[1]} ({category(worst[1]).name}) lúc {worst[0]}\n"
-            f"- Thấp nhất: {best[1]} ({category(best[1]).name}) lúc {best[0]}\n- Diễn biến: {timeline}")
+    # TODO (Lab 9)
+    # Xem _from_open_meteo() làm mẫu; dùng hourly=pm2_5,pm10 và forecast_hours
+    # Trả về giờ tốt nhất, giờ xấu nhất, diễn biến
+    raise NotImplementedError("Lab 9: get_air_forecast")
 
 
 # ------------------------------------------------------------------ 4. RAG
@@ -171,17 +135,11 @@ def get_air_forecast(location: str, hours: int = 24) -> str:
 def search_guidelines(query: str, k: int = 4) -> str:
     """Tìm trong tài liệu quy chuẩn và khuyến cáo (QCVN 05:2023, QĐ 1459 về VN_AQI, WHO 2021, Bộ Y tế).
     Dùng cho câu hỏi về ngưỡng, quy định, ảnh hưởng sức khỏe, cách phòng tránh."""
-    emb = httpx.post(f"{config.OLLAMA_BASE_URL}/api/embed",
-                     json={"model": config.EMBED_MODEL, "input": [query]}, timeout=60).json()["embeddings"][0]
-    with psycopg.connect(config.PG_DSN) as conn:
-        rows = conn.execute(
-            "SELECT doc_name, page, content, 1 - (embedding <=> %s::vector) AS score "
-            "FROM rag.chunks ORDER BY embedding <=> %s::vector LIMIT %s",
-            (str(emb), str(emb), k),
-        ).fetchall()
-    if not rows:
-        return "Kho tài liệu đang trống."
-    return "\n\n".join(f"[{d}, trang {p}] (độ liên quan {s:.2f})\n{c}" for d, p, c, s in rows)
+    # TODO (Lab 8)
+    # 1. Embed câu hỏi bằng CÙNG model đã dùng khi ingest
+    # 2. Sắp theo khoảng cách cosine (toán tử <=> của pgvector), lấy k đoạn
+    # 3. Trả về kèm tên tài liệu + trang để trích nguồn
+    raise NotImplementedError("Lab 8: search_guidelines")
 
 
 TOOLS = [get_current_air_quality, query_air_metrics, get_air_forecast, search_guidelines]

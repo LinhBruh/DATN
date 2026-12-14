@@ -11,6 +11,8 @@ help: ## Liệt kê các lệnh
 # ----------------------------------------------------------------- Local stack
 up: ## Khởi động Postgres, Ollama, Cube, Grafana, Agent API, UI
 	docker compose up -d --build
+up-core: ## Chỉ Postgres, Cube, Grafana (dùng khi agent chưa viết xong)
+	docker compose up -d postgres cube grafana
 down: ## Dừng stack local
 	docker compose down
 models: ## Tải model LLM + embedding cho Ollama

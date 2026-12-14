@@ -15,3 +15,5 @@
 7. **Cảm biến giả lập qua IoT Core.** Dữ liệu thật chỉ cập nhật theo giờ; giả lập tạo luồng tần suất cao để demo streaming.
 8. **VN_AQI theo QĐ 1459/QĐ-TCMT**: PM dùng NowCast 12h, khí dùng trung bình 1h. ⚠️ Breakpoint cần đối chiếu văn bản gốc.
 9. **Đồng bộ giữa các máy bằng Git + docs/handoff/**, vì memory Claude Code không đồng bộ giữa máy.
+10. **Người dùng tự viết phần lõi, Claude làm gia sư.** Mục tiêu chính là học và bảo vệ được đồ án. Bản AI viết giữ ở nhánh
+    `solution` để đối chiếu, không merge vào `main`.

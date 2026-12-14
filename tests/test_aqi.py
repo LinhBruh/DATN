@@ -33,3 +33,19 @@ def test_compute_aqi_picks_dominant():
     r = aqi.compute_aqi({"pm2_5": 60, "pm10": 80, "no2": 40})
     assert r["dominant_pollutant"] == "PM2.5"
     assert r["category"] == "Kém"
+
+
+def test_nowcast_volatile_series_uses_half_weight():
+    # Cmin/Cmax = 0.1 <= 0.5 -> tổng (1/2)^i * C_i
+    assert abs(aqi.nowcast([100.0] + [10.0] * 11) - 54.998) < 0.001
+
+
+def test_nowcast_missing_hour_keeps_position():
+    # Giờ thứ 2 thiếu: trọng số của giờ thứ 3 vẫn là w^2
+    w = 0.8
+    expected = (50 + w**2 * 40) / (1 + w**2)
+    assert abs(aqi.nowcast([50.0, None, 40.0]) - expected) < 1e-9
+
+
+def test_compute_aqi_without_data():
+    assert aqi.compute_aqi({})["vn_aqi"] is None

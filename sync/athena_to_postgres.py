@@ -32,31 +32,18 @@ def read(sql: str) -> pd.DataFrame:
 
 
 def replace_window(engine, table: str, df: pd.DataFrame, time_col: str, since: str) -> None:
-    with engine.begin() as conn:
-        conn.execute(text(f"DELETE FROM gold.{table} WHERE {time_col} >= :since"), {"since": since})
-        if not df.empty:
-            df.to_sql(table, conn, schema="gold", if_exists="append", index=False, method="multi", chunksize=1000)
+    # TODO (Lab 7)
+    # Xoá cửa sổ thời gian rồi nạp lại, TRONG CÙNG một transaction.
+    # Câu hỏi: vì sao chạy 2 lần vẫn không bị trùng dữ liệu?
+    raise NotImplementedError("Lab 7: replace_window")
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--days", type=int, default=3, help="Số ngày gần nhất cần đồng bộ lại")
-    args = ap.parse_args()
-
-    engine = create_engine(PG_DSN)
-    since = (pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").normalize() - pd.Timedelta(days=args.days)).tz_localize(None)
-
-    dim = read("SELECT * FROM dim_location")
-    with engine.begin() as conn:
-        conn.execute(text("TRUNCATE gold.dim_location"))
-        dim.to_sql("dim_location", conn, schema="gold", if_exists="append", index=False)
-    print(f"dim_location: {len(dim)} dòng")
-
-    for table, col in TABLES.items():
-        lit = f"TIMESTAMP '{since:%Y-%m-%d %H:%M:%S}'" if col == "obs_hour" else f"DATE '{since:%Y-%m-%d}'"
-        df = read(f"SELECT * FROM {table} WHERE {col} >= {lit}")
-        replace_window(engine, table, df, col, since.strftime("%Y-%m-%d %H:%M:%S"))
-        print(f"{table}: {len(df)} dòng (từ {since:%Y-%m-%d})")
+    # TODO (Lab 7)
+    # 1. Tham số --days
+    # 2. dim_location: nạp lại toàn bộ
+    # 3. Từng bảng trong TABLES: đọc cửa sổ từ Athena, gọi replace_window
+    raise NotImplementedError("Lab 7: main")
 
 
 if __name__ == "__main__":
