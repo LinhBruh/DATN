@@ -149,7 +149,7 @@ LLM_MODEL=qwen3:4b make eval</pre><button class="copy" type="button">Copy</butto
       <tr><td>S3 + Athena</td><td>giới hạn 1 GB mỗi query</td><td class="num">&lt; 1</td></tr>
     </tbody>
   </table>
-  <p class="note">Số liệu chỉ là ước tính cho ap-southeast-1, hãy kiểm tra lại bằng AWS Pricing Calculator. Terraform đã có sẵn AWS Budget gửi cảnh báo ở mức 50%, 80% và 100%.</p>
+  <p class="note">Số liệu chỉ là ước tính cho ap-southeast-2, hãy kiểm tra lại bằng AWS Pricing Calculator. Terraform đã có sẵn AWS Budget gửi cảnh báo ở mức 50%, 80% và 100%.</p>
 </div></div></section>
 
 <section class="band alt" id="ghichu"><div class="wrap"><div class="col">

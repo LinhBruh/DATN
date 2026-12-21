@@ -81,7 +81,7 @@ services:
       PG_DSN: postgresql://${POSTGRES_USER:-airq}:${POSTGRES_PASSWORD:-airq_dev_pw}@postgres:5432/${POSTGRES_DB:-airq}
       CUBE_API_URL: http://cube:4000/cubejs-api/v1
       CUBEJS_API_SECRET: ${CUBEJS_API_SECRET:-change-me-dev-secret}
-      AWS_REGION: ${AWS_REGION:-ap-southeast-1}
+      AWS_REGION: ${AWS_REGION:-ap-southeast-2}
       AWS_PROFILE: ${AWS_PROFILE:-default}
       DDB_LATEST_TABLE: ${DDB_LATEST_TABLE:-airq-dev-aq-latest}
     volumes:

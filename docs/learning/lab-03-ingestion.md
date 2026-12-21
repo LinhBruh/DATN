@@ -13,7 +13,7 @@
    ```bash
    uv pip install boto3
    mkdir -p /tmp/poller && cp ingestion/lambdas/poller/handler.py config/locations.json /tmp/poller/
-   (cd /tmp/poller && STREAM_NAME=x AWS_DEFAULT_REGION=ap-southeast-1 \
+   (cd /tmp/poller && STREAM_NAME=x AWS_DEFAULT_REGION=ap-southeast-2 \
      python -c "import handler; e = handler.fetch_open_meteo_air(); print(len(e), e[0])")   # 12 event
    ```
 3. `put_events`: chia lô 500, xử lý `FailedRecordCount`.

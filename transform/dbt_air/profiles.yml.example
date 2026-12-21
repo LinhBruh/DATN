@@ -4,7 +4,7 @@ dbt_air:
   outputs:
     dev:
       type: athena
-      region_name: ap-southeast-1
+      region_name: ap-southeast-2
       database: awsdatacatalog
       schema: airq_silver
       work_group: airq-dev

@@ -7,7 +7,7 @@ Chế độ:
 
 Ví dụ:
   python ingestion/simulator/sensor_simulator.py --mode stdout --interval 2
-  python ingestion/simulator/sensor_simulator.py --mode iot --endpoint xxxx-ats.iot.ap-southeast-1.amazonaws.com
+  python ingestion/simulator/sensor_simulator.py --mode iot --endpoint xxxx-ats.iot.ap-southeast-2.amazonaws.com
 """
 from __future__ import annotations
 

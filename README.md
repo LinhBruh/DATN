@@ -78,7 +78,7 @@ LLM_MODEL=qwen3:4b make eval      # so sánh model
 make tf-destroy
 ```
 
-## Chi phí AWS ước tính (ap-southeast-1)
+## Chi phí AWS ước tính (ap-southeast-2)
 
 | Dịch vụ | Cách dùng | Ước tính/tháng nếu bật 24/7 |
 |---|---|---|

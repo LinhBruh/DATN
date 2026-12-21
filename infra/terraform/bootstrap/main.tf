@@ -12,7 +12,7 @@ provider "aws" {
 
 variable "aws_region" {
   type    = string
-  default = "ap-southeast-1"
+  default = "ap-southeast-2"
 }
 
 data "aws_caller_identity" "me" {}

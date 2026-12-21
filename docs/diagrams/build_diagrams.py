@@ -116,7 +116,7 @@ def architecture() -> str:
                        (AI, "Hỏi đáp AI", False), (CTRL, "Điều khiển", True)])
 
     s.zone(20, 70, 220, 480, "Nguồn dữ liệu", SRC, SRC_BG)
-    s.zone(260, 70, 920, 480, "AWS · ap-southeast-1 · dựng bằng Terraform", AWS, AWS_BG)
+    s.zone(260, 70, 920, 480, "AWS · ap-southeast-2 · dựng bằng Terraform", AWS, AWS_BG)
     s.zone(1200, 70, 220, 200, "Cảnh báo", ALERT, ALERT_BG)
     s.zone(20, 580, 1400, 330, "Máy local (on-prem) · Docker Compose · GTX 1650 4GB", LOCAL, LOCAL_BG)
 
