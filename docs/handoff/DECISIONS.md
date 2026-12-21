@@ -17,3 +17,5 @@
 9. **Đồng bộ giữa các máy bằng Git + docs/handoff/**, vì memory Claude Code không đồng bộ giữa máy.
 10. **Người dùng tự viết phần lõi, Claude làm gia sư.** Mục tiêu chính là học và bảo vệ được đồ án. Bản AI viết giữ ở nhánh
     `solution` để đối chiếu, không merge vào `main`.
+11. **Vùng AWS `ap-southeast-2` (Sydney)** thay cho Singapore: tài khoản Free plan bị SCP giới hạn trong vùng chính lúc đăng ký.
+    Free plan còn chặn Kinesis/Firehose → trước Lab 3 phải nâng Paid plan hoặc thay kiến trúc (chưa quyết).

@@ -18,3 +18,10 @@
   thêm 3 test cho aqi; thêm `make up-core`; ghi chế độ gia sư vào CLAUDE.md.
 - Kết quả kiểm tra: lời giải aqi qua 8/8 test, bản bài tập đỏ 8/8 (đúng ý đồ); terraform fmt + validate OK.
 - Để lại cho phiên sau: người dùng bắt đầu Lab 1.
+
+## 2026-12-21 · máy: remote · Gỡ lỗi tài khoản AWS, bootstrap Terraform
+- Đã làm: chẩn đoán lỗi `s3:CreateBucket` explicit deny → do SCP của Free plan (chỉ cho ap-southeast-2); đổi region toàn dự án;
+  `make tf-bootstrap` thành công; người dùng hoàn thành 2 nhiệm vụ credit (Budgets, Lambda).
+- Kết quả kiểm tra: bucket state tồn tại ở ap-southeast-2; IAM simulator: S3/DynamoDB/Lambda/IoT/Glue/Athena/SNS/SQS được phép,
+  Kinesis/Firehose bị chặn.
+- Để lại cho phiên sau: Lab 2 – viết 4 module; quyết định Paid plan trước Lab 3.
