@@ -1,6 +1,7 @@
 # Học qua dự án: lộ trình 9 lab
 
-Trên `main`, phần lõi đã được xoá và thay bằng `TODO (Lab N)`. Bạn tự viết lại, Claude đóng vai gia sư.
+Trên `main`, phần lõi đã được xoá và thay bằng `TODO (Lab N)`. Bạn tự gõ lại, Claude đóng vai gia sư:
+hướng dẫn từng bước, từng dòng và giải thích vì sao, làm hoàn toàn trong terminal (`nano`).
 
 Tìm việc cần làm: `grep -rn "TODO (Lab 1)" --include="*" .`
 
@@ -24,7 +25,8 @@ Một số phần giữ lại làm **mẫu**: `bootstrap/main.tf`, `fetch_firms(
 
 ## Vòng lặp cho mỗi lab
 1. Đọc file lab, tự trả lời phần "Nghĩ trước".
-2. Viết code. Kẹt khoảng 30 phút thì hỏi Claude xin **gợi ý**, dán kèm lỗi và điều bạn đã thử.
+2. Nhờ Claude hướng dẫn từng bước ("hướng dẫn tôi viết module s3_lake"), tự gõ từng dòng vào file.
+   Gặp lỗi thì dán nguyên thông báo lỗi. Muốn tự thử trước thì nói "chỉ gợi ý thôi".
 3. Chạy phần "Kiểm tra".
 4. Nhờ Claude review: "review lab 1 giúp tôi".
 5. Trả lời "Câu hỏi bảo vệ" bằng lời của bạn, ghi vào `docs/learning/ghi-chu.md` (dùng lại khi viết báo cáo).

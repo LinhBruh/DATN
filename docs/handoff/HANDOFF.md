@@ -3,7 +3,8 @@
 > Cập nhật cuối mỗi phiên bằng `/handoff`. Phiên mới đọc file này đầu tiên.
 
 - **Cập nhật lần cuối**: 2026-12-22 · máy: remote (linhbodoi-Aspire-A715-42G)
-- **Trạng thái**: ĐANG LÀM DỞ module `budget` (Lab 2; còn thiếu phần thông báo) · **chế độ gia sư** (xem CLAUDE.md): người dùng tự viết code, Claude hướng dẫn
+- **Trạng thái**: ĐANG LÀM DỞ module `budget` (Lab 2; còn thiếu phần thông báo) · **chế độ gia sư** (xem CLAUDE.md): người dùng tự gõ code trong terminal (nano),
+  Claude hướng dẫn từng bước, từng dòng kèm giải thích vì sao
 
 ## Tiến độ lab (docs/learning/)
 - [x] Lab 1 VN_AQI (Claude viết theo yêu cầu người dùng; còn đối chiếu BP với QĐ 1459)

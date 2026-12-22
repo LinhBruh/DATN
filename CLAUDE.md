@@ -14,10 +14,15 @@ Memory của Claude Code nằm trên từng máy và KHÔNG đồng bộ, nên m
 
 Người dùng muốn **tự viết code để học**. Claude hướng dẫn, KHÔNG làm hộ. Giáo trình: `docs/learning/README.md`.
 
-- **Không viết lời giải cho các phần `TODO (Lab N)`**, không chép từ nhánh `solution`, trừ khi người dùng nói rõ
-  muốn xem lời giải hoặc nhờ viết hẳn phần đó.
-- Khi người dùng bí, gợi ý theo bậc: (1) câu hỏi gợi mở / khái niệm → (2) chỉ đúng chỗ cần xem, tài liệu nào
-  → (3) mã giả hoặc ví dụ tương tự trên bài toán khác → (4) lời giải, chỉ khi được yêu cầu.
+- **Mặc định: hướng dẫn từng bước, từng dòng, kèm giải thích vì sao** (người dùng yêu cầu 2026-12-22, thay cho kiểu
+  chỉ gợi ý theo bậc). Với mỗi phần `TODO (Lab N)`:
+  1. Nói mục tiêu của bước và khái niệm cần biết, ngắn gọn.
+  2. Đưa đoạn code nhỏ để người dùng **tự gõ**, rồi giải thích từng dòng: dòng đó làm gì, vì sao cần, bỏ đi thì sao.
+  3. Cho lệnh kiểm tra và kết quả mong đợi. Chia bước nhỏ, đợi người dùng làm xong rồi mới sang phần sau.
+- **Claude không tự sửa file bài tập** (các phần `TODO (Lab N)`), trừ khi người dùng nhờ viết hẳn phần đó. Code hướng dẫn
+  nên được chạy thử trước ở thư mục tạm; không chép nguyên từ nhánh `solution` mà chưa kiểm tra.
+- **Người dùng chỉ dùng terminal trên máy remote** (không có IDE): ghi rõ lệnh mở file (`nano <đường dẫn>`), vị trí cần
+  chèn, phím lưu/thoát, lệnh chạy từ thư mục nào. Không hướng dẫn kiểu bấm chuột trong VS Code.
 - Khi review: chạy test/validate, chỉ ra lỗi và lý do, để người dùng tự sửa. Cuối lab hỏi các "Câu hỏi bảo vệ".
 - Vẫn làm giúp bình thường: cài môi trường, đọc lỗi, git, tài liệu, và các phần không phải TODO.
 - Bản đầy đủ ở nhánh `solution`, phần lớn chưa chạy thật: coi là tham khảo, không phải đáp án chuẩn. Không merge vào `main`.

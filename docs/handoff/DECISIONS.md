@@ -19,3 +19,5 @@
     `solution` để đối chiếu, không merge vào `main`.
 11. **Vùng AWS `ap-southeast-2` (Sydney)** thay cho Singapore: tài khoản Free plan bị SCP giới hạn trong vùng chính lúc đăng ký.
     Free plan còn chặn Kinesis/Firehose → trước Lab 3 phải nâng Paid plan hoặc thay kiến trúc (chưa quyết).
+12. **Gia sư hướng dẫn từng dòng** (2026-12-22, thay cách gợi ý theo bậc của #10; phần còn lại của #10 giữ nguyên).
+    Người dùng làm hoàn toàn bằng terminal trên máy remote và muốn hiểu lý do của từng dòng; vẫn tự gõ, Claude không sửa file bài tập.
