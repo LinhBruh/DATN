@@ -3,3 +3,7 @@
 # Lab 3: stream_name
 # Lab 4: iot_endpoint, iot_certificate_pem, iot_private_key (2 cái sau sensitive; Makefile dùng các tên này)
 # Lab 5: athena_workgroup, glue_databases
+
+
+output "lake_bucket" { value = module.lake.bucket_name }
+

@@ -3,14 +3,14 @@
 > Cập nhật cuối mỗi phiên bằng `/handoff`. Phiên mới đọc file này đầu tiên.
 
 - **Cập nhật lần cuối**: 2026-12-22 · máy: remote (linhbodoi-Aspire-A715-42G)
-- **Trạng thái**: ĐANG LÀM DỞ Lab 2, module `s3_lake` · **chế độ gia sư** (xem CLAUDE.md): người dùng tự gõ code trong terminal (nano),
+- **Trạng thái**: ĐANG LÀM DỞ Lab 2, tiếp theo là module `dynamodb` · **chế độ gia sư** (xem CLAUDE.md): người dùng tự gõ code trong terminal (nano),
   Claude hướng dẫn từng bước, từng dòng kèm giải thích vì sao
 
 ## Tiến độ lab (docs/learning/)
 - [x] Lab 1 VN_AQI (Claude viết theo yêu cầu người dùng; còn đối chiếu BP với QĐ 1459)
 - [ ] Lab 2 Terraform cơ bản  ← đang ở đây (bootstrap + init backend S3 xong)
   - [x] `budget`: xong, đã ghép vào `envs/dev`, người dùng báo đã apply (2026-12-22)
-  - [ ] `s3_lake`: đang viết
+  - [x] `s3_lake`: xong, đã ghép vào `envs/dev`, người dùng báo đã apply (2026-12-22)
   - [ ] `dynamodb`, `alerts`: chưa viết
 - [ ] Lab 3 Ingestion
 - [ ] Lab 4 Realtime + cảnh báo
@@ -24,6 +24,7 @@
 - Nhánh `solution`: `aqi.py` qua 8 test, `terraform validate` OK. Các phần khác CHƯA chạy thật.
 - Nhánh `main`: 8/8 test xanh sau Lab 1, `terraform validate` OK với envs/dev rỗng.
 - Module `budget`: plan ra 1 resource với 3 thông báo; người dùng báo apply xong. Chưa xem lại kết quả plan "No changes".
+- Module `s3_lake`: `validate` + plan giả lập (mock provider) ra 4 resource; người dùng báo apply xong, chưa xem lại plan.
 
 ## Tài khoản AWS (kiểm tra 2026-12-21)
 - Account `625250728847`, **Free plan**, credit còn ~140 USD (hết hạn 2027-06-17). Đăng nhập Console qua Google (multi-session URL).
@@ -33,7 +34,7 @@
 - Nhiệm vụ credit: Budgets ✅, Lambda web app ✅; còn DynamoDB, Bedrock, EC2 (+20 USD mỗi cái, tối đa 100 USD thưởng).
 
 ## Việc tiếp theo
-1. Lab 2: viết s3_lake → dynamodb → alerts, mỗi module ghép vào `envs/dev` rồi `make tf-init` + `make tf-plan` + apply. (`backend.hcl`, `terraform.tfvars` đã tạo trên máy remote;
+1. Lab 2: viết dynamodb → alerts, mỗi module ghép vào `envs/dev` rồi `make tf-init` + `make tf-plan` + apply. (`backend.hcl`, `terraform.tfvars` đã tạo trên máy remote;
    hai file này không nằm trong git, máy khác phải tạo lại từ `.example`.)
 2. Trước Lab 3: quyết định nâng Paid plan (`aws freetier upgrade-account-plan --account-plan-type PAID --region us-east-1`,
    không quay lại được) hay sửa kiến trúc bỏ Kinesis/Firehose. Làm các nhiệm vụ credit còn lại trước khi nâng.
