@@ -25,3 +25,9 @@
 - Kết quả kiểm tra: bucket state tồn tại ở ap-southeast-2; IAM simulator: S3/DynamoDB/Lambda/IoT/Glue/Athena/SNS/SQS được phép,
   Kinesis/Firehose bị chặn.
 - Để lại cho phiên sau: Lab 2 – viết 4 module; quyết định Paid plan trước Lab 3.
+
+## 2026-12-22 · máy: remote · Lab 2: bắt đầu module budget
+- Đã làm: người dùng tạo `backend.hcl` + `terraform.tfvars`, init `envs/dev` với backend S3, viết phần khung module `budget`
+  (đổi tên resource thành `budget`, sửa `outputs.tf` cho khớp).
+- Kết quả kiểm tra: `terraform fmt` + `validate` OK cho riêng module budget; chưa plan/apply.
+- Để lại cho phiên sau: thêm thông báo 50/80/100% bằng dynamic block, ghép budget vào `envs/dev`, rồi làm s3_lake.
