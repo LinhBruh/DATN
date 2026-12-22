@@ -7,3 +7,4 @@
 
 output "lake_bucket" { value = module.lake.bucket_name }
 
+output "latest_table" { value = module.latest.table_name }

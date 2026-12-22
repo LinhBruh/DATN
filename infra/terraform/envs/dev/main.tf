@@ -18,6 +18,11 @@ module "lake" {
   name_prefix = local.name_prefix
 
 }
+
+module "latest" {
+  source      = "../../modules/dynamodb"
+  name_prefix = local.name_prefix
+}
 # TODO (Lab 3): module stream (kinesis), poller (lambda_fn + IAM policy), schedules
 # TODO (Lab 4): module stream_processor (lambda_fn), iot (có điều kiện theo enable_iot)
 # TODO (Lab 5): module firehose, analytics
