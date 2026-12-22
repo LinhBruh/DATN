@@ -32,3 +32,4 @@
 - Kết quả kiểm tra: `terraform fmt` + `validate` OK cho riêng module budget; chưa plan/apply.
 - Để lại cho phiên sau: thêm thông báo 50/80/100% bằng dynamic block, ghép budget vào `envs/dev`, rồi làm s3_lake.
 - Bổ sung cùng ngày: đổi cách gia sư sang hướng dẫn từng bước, từng dòng kèm giải thích, làm trong terminal (CLAUDE.md, DECISIONS #12).
+- Bổ sung cùng ngày: người dùng viết xong `budget` (dynamic block), ghép vào `envs/dev`, báo đã apply; bắt đầu `s3_lake`.
