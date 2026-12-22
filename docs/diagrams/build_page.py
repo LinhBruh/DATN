@@ -78,7 +78,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
   </div>
   <figure>
     <div class="sheet">__ARCH__</div>
-    <figcaption>Phần cam chạy trên AWS, phần xanh chạy trên máy local. Đỏ là đường realtime (cảnh báo trong vài giây), xanh dương là đường batch (lịch sử, VN_AQI chuẩn theo NowCast), tím là đường hỏi đáp của agent.</figcaption>
+    <figcaption>Khung có logo AWS là phần chạy trên cloud, khung có logo Docker là phần chạy trên máy local. Số trong ô xanh là thứ tự các bước, giải thích ở cuối hình. Đỏ là đường realtime (cảnh báo trong vài giây), xanh dương là đường batch (lịch sử, VN_AQI chuẩn theo NowCast), tím là đường hỏi đáp của agent.</figcaption>
   </figure>
 </div></header>
 

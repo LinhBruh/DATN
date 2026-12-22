@@ -37,3 +37,5 @@
 - Bổ sung cùng ngày: kiểm tra lại `budget` + `s3_lake` với AWS thật: plan "No changes", budget và bucket đều tồn tại. Đang viết `dynamodb`.
 - Bổ sung cùng ngày: người dùng viết xong `dynamodb`, ghép vào `envs/dev` kèm output `latest_table`, đã apply; plan "No changes",
   nhiệm vụ credit DynamoDB hoàn thành. Tiếp theo: `alerts`.
+- Bổ sung cùng ngày: vẽ lại 4 sơ đồ trong `docs/images` theo kiểu AWS reference architecture (icon + tên, đánh số bước), icon ở
+  `docs/diagrams/icons/`; script tự xuất cả PNG bằng Chrome. Sửa luồng Telegram cho đúng code (Lambda gọi trực tiếp, không qua SNS).
