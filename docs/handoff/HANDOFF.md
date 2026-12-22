@@ -9,9 +9,10 @@
 ## Tiến độ lab (docs/learning/)
 - [x] Lab 1 VN_AQI (Claude viết theo yêu cầu người dùng; còn đối chiếu BP với QĐ 1459)
 - [ ] Lab 2 Terraform cơ bản  ← đang ở đây (bootstrap + init backend S3 xong)
-  - [x] `budget`: xong, đã ghép vào `envs/dev`, người dùng báo đã apply (2026-12-22)
-  - [x] `s3_lake`: xong, đã ghép vào `envs/dev`, người dùng báo đã apply (2026-12-22)
-  - [ ] `dynamodb`, `alerts`: chưa viết
+  - [x] `budget`: xong, đã apply và kiểm tra trên AWS (budget `airq-dev`, 15 USD)
+  - [x] `s3_lake`: xong, đã apply và kiểm tra trên AWS (bucket `airq-dev-lake-625250728847`)
+  - [ ] `dynamodb`: đang gõ trong nano trên máy remote, chưa lưu (file trên đĩa vẫn là TODO)
+  - [ ] `alerts`: chưa viết
 - [ ] Lab 3 Ingestion
 - [ ] Lab 4 Realtime + cảnh báo
 - [ ] Lab 5 Data lake
@@ -23,10 +24,9 @@
 ## Đã kiểm chứng
 - Nhánh `solution`: `aqi.py` qua 8 test, `terraform validate` OK. Các phần khác CHƯA chạy thật.
 - Nhánh `main`: 8/8 test xanh sau Lab 1, `terraform validate` OK với envs/dev rỗng.
-- Module `budget`: plan ra 1 resource với 3 thông báo; người dùng báo apply xong. Chưa xem lại kết quả plan "No changes".
-- Module `s3_lake`: `validate` + plan giả lập (mock provider) ra 4 resource; người dùng báo apply xong, chưa xem lại plan.
+- `envs/dev` với `budget` + `s3_lake` (2026-12-22): fmt + validate OK, state có 5 resource, `terraform plan` báo "No changes".
 
-## Tài khoản AWS (kiểm tra 2026-12-21)
+## Tài khoản AWS (kiểm tra 2026-12-22)
 - Account `625250728847`, **Free plan**, credit còn ~140 USD (hết hạn 2027-06-17). Đăng nhập Console qua Google (multi-session URL).
 - Free plan khoá bằng SCP: **chỉ vùng `ap-southeast-2`** được dùng; **Kinesis và Firehose bị chặn** kể cả ở Sydney.
 - Đã có: bucket state `airq-tfstate-625250728847` (bootstrap, state local), budget Console "My Zero-Spend Budget" (1 USD),

@@ -34,3 +34,4 @@
 - Bổ sung cùng ngày: đổi cách gia sư sang hướng dẫn từng bước, từng dòng kèm giải thích, làm trong terminal (CLAUDE.md, DECISIONS #12).
 - Bổ sung cùng ngày: người dùng viết xong `budget` (dynamic block), ghép vào `envs/dev`, báo đã apply; bắt đầu `s3_lake`.
 - Bổ sung cùng ngày: người dùng viết xong `s3_lake`, ghép vào `envs/dev` kèm output `lake_bucket`, báo đã apply.
+- Bổ sung cùng ngày: kiểm tra lại `budget` + `s3_lake` với AWS thật: plan "No changes", budget và bucket đều tồn tại. Đang viết `dynamodb`.
