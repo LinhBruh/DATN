@@ -44,3 +44,5 @@
 - Đã làm: người dùng viết `alerts` (SNS topic + email subscription có `count`), ghép vào `envs/dev` kèm output `alerts_topic_arn`, đã apply.
 - Kết quả kiểm tra: plan "No changes", state 8 resource, email đã xác nhận đăng ký SNS; credit tăng lên ~160 USD.
 - Để lại cho phiên sau: kiểm tra cuối Lab 2 (drift, destroy/apply lại, câu hỏi bảo vệ); quyết định Paid plan trước Lab 3.
+- Bổ sung cùng ngày: hoàn thành kiểm tra cuối Lab 2. Drift được phát hiện và sửa bằng apply; destroy rồi dựng lại đủ 8 resource, plan "No changes".
+  Còn chờ xác nhận lại email SNS. Tiếp theo: Lab 3.
