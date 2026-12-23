@@ -70,17 +70,43 @@ def _open_meteo(base: str, current: str) -> list[dict]:
 
 
 def fetch_open_meteo_air() -> list[dict]:
-    # TODO (Lab 3)
-    # Gọi _open_meteo() với base https://air-quality-api.open-meteo.com/v1/air-quality
-    # rồi đổi tên trường (nitrogen_dioxide -> no2, ...) và tạo event bằng make_event().
-    # Xem fetch_firms() làm mẫu.
-    raise NotImplementedError("Lab 3: fetch_open_meteo_air")
+    rows = _open_meteo(
+        "https://air-quality-api.open-meteo.com/v1/air-quality",
+        "pm2_5,pm10,nitrogen_dioxide,sulphur_dioxide,ozone,carbon_monoxide",
+    )
+    events = []
+    for loc, row in zip(LOCATIONS, rows, strict=True):
+        c = row["current"]
+        events.append(make_event(
+            "open_meteo", "air_quality", loc, c["time"] + ":00Z",
+            pm2_5=c["pm2_5"],
+            pm10=c["pm10"],
+            no2=c["nitrogen_dioxide"],
+            so2=c["sulphur_dioxide"],
+            o3=c["ozone"],
+            co=c["carbon_monoxide"],
+        ))
+    return events
 
 
 def fetch_open_meteo_weather() -> list[dict]:
-    # TODO (Lab 3)
-    # Tương tự, base https://api.open-meteo.com/v1/forecast, event_type='weather'
-    raise NotImplementedError("Lab 3: fetch_open_meteo_weather")
+    rows = _open_meteo(
+        "https://api.open-meteo.com/v1/forecast",
+        "temperature_2m,relative_humidity_2m,precipitation,surface_pressure,wind_speed_10m,wind_direction_10m",
+    )
+    events = []
+    for loc, row in zip(LOCATIONS, rows, strict=True):
+        c = row["current"]
+        events.append(make_event(
+            "open_meteo_weather", "weather", loc, c["time"] + ":00Z",
+            temperature=c["temperature_2m"],
+            humidity=c["relative_humidity_2m"],
+            precipitation=c["precipitation"],
+            pressure=c["surface_pressure"],
+            wind_speed=c["wind_speed_10m"],
+            wind_direction=c["wind_direction_10m"],
+        ))
+    return events
 
 
 # ---------------------------------------------------------------- OpenAQ v3
