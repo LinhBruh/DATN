@@ -23,6 +23,12 @@ module "latest" {
   source      = "../../modules/dynamodb"
   name_prefix = local.name_prefix
 }
+
+module "alerts" {
+  source      = "../../modules/alerts"
+  name_prefix = local.name_prefix
+  alert_email = var.alert_email
+}
 # TODO (Lab 3): module stream (kinesis), poller (lambda_fn + IAM policy), schedules
 # TODO (Lab 4): module stream_processor (lambda_fn), iot (có điều kiện theo enable_iot)
 # TODO (Lab 5): module firehose, analytics

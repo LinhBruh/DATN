@@ -39,3 +39,8 @@
   nhiệm vụ credit DynamoDB hoàn thành. Tiếp theo: `alerts`.
 - Bổ sung cùng ngày: vẽ lại 4 sơ đồ trong `docs/images` theo kiểu AWS reference architecture (icon + tên, đánh số bước), icon ở
   `docs/diagrams/icons/`; script tự xuất cả PNG bằng Chrome. Sửa luồng Telegram cho đúng code (Lambda gọi trực tiếp, không qua SNS).
+
+## 2026-12-23 · máy: remote · Lab 2: hoàn thành module alerts
+- Đã làm: người dùng viết `alerts` (SNS topic + email subscription có `count`), ghép vào `envs/dev` kèm output `alerts_topic_arn`, đã apply.
+- Kết quả kiểm tra: plan "No changes", state 8 resource, email đã xác nhận đăng ký SNS; credit tăng lên ~160 USD.
+- Để lại cho phiên sau: kiểm tra cuối Lab 2 (drift, destroy/apply lại, câu hỏi bảo vệ); quyết định Paid plan trước Lab 3.

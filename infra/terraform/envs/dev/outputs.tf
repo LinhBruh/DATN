@@ -8,3 +8,5 @@
 output "lake_bucket" { value = module.lake.bucket_name }
 
 output "latest_table" { value = module.latest.table_name }
+
+output "alerts_topic_arn" { value = module.alerts.topic_arn }
