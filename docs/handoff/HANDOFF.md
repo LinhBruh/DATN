@@ -3,7 +3,7 @@
 > Cập nhật cuối mỗi phiên bằng `/handoff`. Phiên mới đọc file này đầu tiên.
 
 - **Cập nhật lần cuối**: 2026-12-23 · máy: remote (linhbodoi-Aspire-A715-42G)
-- **Trạng thái**: SẴN SÀNG · Lab 2 xong, tiếp theo là Lab 3 · **chế độ gia sư** (xem CLAUDE.md): người dùng tự gõ code trong terminal (nano),
+- **Trạng thái**: ĐANG LÀM DỞ Lab 3, phần 1 (hàm fetch) · **chế độ gia sư** (xem CLAUDE.md): người dùng tự gõ code trong terminal (nano),
   Claude hướng dẫn từng bước, từng dòng kèm giải thích vì sao
 
 ## Tiến độ lab (docs/learning/)
@@ -14,7 +14,7 @@
   - [x] `dynamodb`: xong, đã apply và kiểm tra trên AWS (bảng `airq-dev-aq-latest`, TTL bật)
   - [x] `alerts`: xong, đã apply (topic `airq-dev-aq-alerts`); sau khi dựng lại, email đang `PendingConfirmation`, cần bấm xác nhận lại
   - [x] Kiểm tra cuối lab: drift, destroy rồi apply lại đều đạt; 3 câu hỏi bảo vệ Claude đã giải thích, nên hỏi lại khi ôn
-- [ ] Lab 3 Ingestion  ← tiếp theo
+- [ ] Lab 3 Ingestion  ← đang ở đây (`fetch_openaq`, `fetch_firms` có sẵn; còn 4 hàm: fetch air, fetch weather, put_events, lambda_handler)
 - [ ] Lab 4 Realtime + cảnh báo
 - [ ] Lab 5 Data lake
 - [ ] Lab 6 dbt
@@ -28,8 +28,8 @@
 - `envs/dev` với đủ 4 module Lab 2 (2026-12-23): fmt + validate OK, state có 8 resource, `terraform plan` báo "No changes"; destroy sạch rồi dựng lại từ code thành công.
 
 ## Tài khoản AWS (kiểm tra 2026-12-23)
-- Account `625250728847`, **Free plan**, credit còn ~160 USD (hết hạn 2027-06-17). Đăng nhập Console qua Google (multi-session URL).
-- Free plan khoá bằng SCP: **chỉ vùng `ap-southeast-2`** được dùng; **Kinesis và Firehose bị chặn** kể cả ở Sydney.
+- Account `625250728847`, **Paid plan** (nâng 2026-12-23), credit còn ~160 USD. ⚠️ Hết credit là tính vào thẻ: destroy sau mỗi buổi lab. Đăng nhập Console qua Google (multi-session URL).
+- Sau khi nâng: Kinesis, Firehose, Lambda, Scheduler đều được phép ở `ap-southeast-2` (IAM simulator).
 - Đã có: bucket state `airq-tfstate-625250728847` (bootstrap, state local), budget Console "My Zero-Spend Budget" (1 USD),
   Lambda `funcTest` + bucket `lambdaweb-...` (từ nhiệm vụ nhận credit; xoá được nếu không dùng).
 - Nhiệm vụ credit: Budgets ✅, Lambda web app ✅, DynamoDB ✅ (tính cả khi tạo bằng Terraform); còn Bedrock, EC2 (+20 USD mỗi cái, tối đa 100 USD thưởng).
@@ -37,8 +37,7 @@
 ## Việc tiếp theo
 1. Lab 3, phần chạy trên máy (chưa cần Kinesis): viết các hàm fetch trong `ingestion/lambdas/poller/handler.py`.
    (`backend.hcl`, `terraform.tfvars` không nằm trong git, máy khác phải tạo lại từ `.example`.)
-2. Trước phần Terraform của Lab 3 (module kinesis): quyết định nâng Paid plan (`aws freetier upgrade-account-plan --account-plan-type PAID --region us-east-1`,
-   không quay lại được) hay sửa kiến trúc bỏ Kinesis/Firehose. Làm các nhiệm vụ credit còn lại trước khi nâng.
+2. Lab 3, phần 2: Terraform kinesis → lambda_fn → IAM policy → scheduler.
 3. Đối chiếu breakpoint với QĐ 1459 và giới hạn PM2.5 24h trong QCVN 05:2023 (để ý mốc áp dụng từ 2026).
 
 ## Vướng mắc / câu hỏi mở

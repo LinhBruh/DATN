@@ -21,3 +21,5 @@
     Free plan còn chặn Kinesis/Firehose → trước Lab 3 phải nâng Paid plan hoặc thay kiến trúc (chưa quyết).
 12. **Gia sư hướng dẫn từng dòng** (2026-12-22, thay cách gợi ý theo bậc của #10; phần còn lại của #10 giữ nguyên).
     Người dùng làm hoàn toàn bằng terminal trên máy remote và muốn hiểu lý do của từng dòng; vẫn tự gõ, Claude không sửa file bài tập.
+13. **Nâng Paid plan, giữ Kinesis/Firehose** (2026-12-23, chốt phần còn mở ở #11): streaming là điểm nhấn của đồ án; credit ~160 USD
+    đủ dùng nếu destroy sau mỗi buổi lab.
