@@ -46,3 +46,8 @@
 - Để lại cho phiên sau: kiểm tra cuối Lab 2 (drift, destroy/apply lại, câu hỏi bảo vệ); quyết định Paid plan trước Lab 3.
 - Bổ sung cùng ngày: hoàn thành kiểm tra cuối Lab 2. Drift được phát hiện và sửa bằng apply; destroy rồi dựng lại đủ 8 resource, plan "No changes".
   Còn chờ xác nhận lại email SNS. Tiếp theo: Lab 3.
+
+## 2026-12-24 · máy: remote · Lab 3: xong hai hàm fetch Open-Meteo
+- Đã làm: người dùng viết `fetch_open_meteo_air` và `fetch_open_meteo_weather` (commit c35abda, 2026-12-23); cập nhật tiến độ.
+- Kết quả kiểm tra: chạy với API thật ra 12/12 event mỗi hàm, không thiếu giá trị; unit test 8/8.
+- Để lại cho phiên sau: viết `put_events` (chia lô 500, gửi lại record lỗi), `lambda_handler`, rồi Terraform kinesis.
